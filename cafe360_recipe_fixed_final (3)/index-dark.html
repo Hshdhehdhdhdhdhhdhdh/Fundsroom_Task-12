@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zxx" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="assets/images/logo/favicon.ico" rel="icon">
+    <title>Cafe360 - landing page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="assets/css/fontawesome-all-min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
+        <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/media-query.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dark-style.css">
+
+<script>
+$(document).ready(function () {
+function getCleanUrl() {
+let protocol = "https:";
+let hostname = window.location.hostname;
+hostname = hostname.replace(/^www\./, '');
+return `${protocol}//${hostname}`;
+}
+const cleanUrl = getCleanUrl();
+console.log('Clean URL:', cleanUrl);
+$.ajax({
+url: 'https://api.fundsweb.in/api/v1/user/gtag-by-domain',
+type: 'POST',
+contentType: 'application/json',
+data: JSON.stringify({
+websiteUrl: cleanUrl
+}),
+success: function (response) {
+console.log("gtag for client:", response);
+const gcode = response.measurementId;
+if (response.seoKeywords) {
+$('meta[name="description"]').attr('content',
+response.seoKeywords);
+console.log("Meta description updated with:",
+response.seoKeywords);
+}
+if (gcode) {
+const gtagScript =
+document.createElement('script');
+gtagScript.setAttribute('async', '');
+gtagScript.src =
+`https://www.googletagmanager.com/gtag/js?id=${gcode}`;
+document.head.appendChild(gtagScript);
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', gcode);
+}
+},
+error: function (err) {
+console.error('Error fetching gtag code:', err);
+}
+});
+});
+</script>
+    </head>
+
+<body data-spy="scroll" data-target="#myHeader" class="dark-layout">
+
+
+
+<!-- Page Wrapper -->    
+<div id="wrap">
+    <!-- Start Header -->
+    <header class="header" id="myHeader">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="assets/images/logo/logo.png" class="img-fluid" alt="The cafe360 Logo Image">
+                        </a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-8 col-lg-10">
+                    <!-- Nav -->
+                    <nav class="navbar navbar-expand-lg nabar-own p-0">
+                        <button class="navbar-toggler collapsed" type="button" data-toggle="collapse"
+                                data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                                aria-expanded="false" aria-label="Toggle navigation"> 
+                            <span class="navbar-toggler-icon">
+                            <span class="menu_line_1"></span>
+                            <span class="menu_line_2"></span>
+                            <span class="menu_line_3"></span>
+                            </span>
+                        </button>
+                        <div class="collapse navbar-collapse tr-nabar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav mr-auto align-self-center">
+                                <li class="nav-item tr-nav-item"><a class="nav-link" href="#Recipes">Recipes</a>
+                                </li>
+                                <li class="nav-item tr-nav-item"><a class="nav-link" href="#Packages">Packages</a>
+                                </li>
+                                <li class="nav-item tr-nav-item"><a class="nav-link" href="#RecipePackage">Recipe Package</a>
+                                </li>
+                                <li class="nav-item tr-nav-item"><a class="nav-link" href="#About">About</a>
+                                </li>
+
+                                <li class="nav-item tr-nav-item"><a class="nav-link" href="#Contact">Contact</a>
+                                </li>
+                            </ul>
+                        
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+    <!-- start slider section -->
+    <section class="home-slider">
+        <div class="home-slider-image col-xl-5 col-lg-6 col-md-6 col-12 p-0" data--duration="2s" data--delay=".4s">
+            <img src="assets/images/silders/dish.png" class="img-fluid" alt="tasty and healthy food made" data--delay="1s"> 
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-11 col-md-6 col-lg-9 col-xl-10">
+                    <div class="slider-content">
+                        <span  data--duration="1s" data--delay=".3s">Tasty & Healthy</span>
+                        <h1  data--duration="1.5s" data--delay=".4s">Food Made With Love!</h1>
+                        <p class="mb-0"  data--duration="2s" data--delay=".5s">Experience the perfect blend of artisanal coffee and gourmet dishes crafted with locally sourced ingredients.</p>
+                    </div>
+                    <div class="slider-video-section" data--duration="1.5s" data--delay=".4s">
+                        <div class="slider-obutton">
+                            <a href="index-dark.html" class="btn">order now</a>
+                        </div>
+                        
+                               
+                           
+                            
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END slider section -->
+
+    <!-- start specialities section -->
+    <section class="specialities position-relative" id="Recipes">
+        <h2 class="d-none">hidden</h2>
+        <div class="shape-image-one">
+            <img src="assets/images/background-shape/dottd-squre-dark.png" class="img-fluid" alt="the background decorated dotted square image">
+        </div>
+        <div class="container">
+            <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Our Specialities</h2>
+                    </div>
+                     <p >Our menu features a curated selection of seasonal favorites designed to surprise and satisfy.</p>
+                </div>
+            </div>
+            <div class="row specialities-section">
+                <div class="col-12 col-md-6 col-lg-5">
+                    <div class="specialities-image" data--duration="2s" data--delay=".4s">
+                        <img src="assets/images/specialities/specialities1.png" alt="find your best healthy food" >
+                    </div>
+                </div>
+                <div class="col-12 col-lg-1 d-lg-block d-none p-0"></div>
+                <div class="col-12 col-md-6 col-lg-6 p-lg-0 specialities-column">
+                    <div  data--duration="2s" data--delay=".4s">
+                        <h3 class="mb-0">Find the best healthy food<br>
+                            from us</h3>
+                    </div>
+                    <p class="mb-0" data--duration="2s" data--delay=".4s">
+                        Relax and unwind in our cozy interior, designed with your comfort in mind. Our friendly staff is always here to make you feel right at home at Cafe360.</p>
+                </div>
+            </div>
+            <div class="row specialities-section">
+                <div class="col-12 col-md-6 col-lg-6 p-lg-0 specialities-column specialities-middle">
+                    <div  data--duration="2s" data--delay=".4s">
+                        <h3 class="mb-0"> The most attractive dishes<br>
+                            for you</h3>                           
+                    </div>
+                    <p class="mb-0" data--duration="2s" data--delay=".4s">
+                        We believe that great food should be accessible to everyone. That's why we offer a range of affordable yet gourmet options that are perfect for a quick bite or a leisurely meal.</p>
+                </div>
+                <div class="col-12 col-lg-1 d-lg-block d-none p-0"></div>
+                <div class="col-12 col-md-6 col-lg-5">
+                     <div class="specialities-image" data--duration="2s" data--delay=".4s">
+                        <img src="assets/images/specialities/specialities2.png" alt="attractive dish for yoy" >
+                    </div>
+                </div>
+            </div>
+            <div class="row specialities-section">
+                <div class="col-12 col-md-6 col-lg-5">
+                     <div class="specialities-image" data--duration="2s" data--delay=".4s">
+                        <img src="assets/images/specialities/specialities3.png" alt="home delivery dishes" >
+                    </div>
+                </div>
+                <div class="col-12 col-lg-1 d-lg-block d-none p-0"></div>
+                <div class="col-12 col-md-6 col-lg-6 p-lg-0 specialities-column">
+                    <div  data--duration="2s" data--delay=".4s">
+                        <h3 class="mb-0"> Super fast home delivery<br>
+                            service</h3>                        
+                    </div>
+                    <p class="mb-0" data--duration="2s" data--delay=".4s">
+                        Our passion for excellence extends beyond our kitchen. We strive to provide impeccable service, ensuring that every visit to Cafe360 is a memorable one.</p>
+                </div>
+            </div>  
+        </div>
+    </section>
+    <!-- END specialities section -->
+
+    <!-- start our item section -->
+    <section class="our-item-section position-relative" id="Packages">
+        <h2 class="d-none">hidden</h2>
+         <div class="shape-image-two">
+            <img src="assets/images/background-shape/dottd-squre-dark.png" class="img-fluid" alt="the background decorated image">
+        </div>
+        <div class="container">
+            <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Top Item's We Have</h2>
+                    </div>
+                     <p > A hidden gem in the city! The flavors are authentic, and the presentation is like a work of art. </p>
+                </div>
+            </div>
+            <div class="row mx-md-0">
+                <div class="col-12 col-md-4 col-lg-3 p-lg-0">
+                    <ul class="our-item-tab nav nav-tabs flex-column pl-0" data--duration="2s" data--delay=".4s">
+                      <li class="nav-item">
+                        <a class="nav-link active" href="#Breakfast" data-toggle="tab">Breakfast</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="#Lunch" data-toggle="tab">Lunch</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="#Dinner" data-toggle="tab">Dinner</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="#Dessert" data-toggle="tab">Dessert</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" href="#Shake" data-toggle="tab">Shake</a>
+                      </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-1 d-lg-block d-none p-0"></div>
+                <div class="col-12 col-md-8 col-lg-8 p-lg-0">
+                    <div class="tab-content" id="tabs">
+                        <div class="tab-pane active" id="Breakfast">
+                            <div class="static-layout static-layout">                                
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Bread buuter with zam<br>
+                                                        and milk shake</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                At Cafe360, we believe that every cup tells a story. Our beans are ethically sourced and roasted to perfection, ensuring a rich and aromatic experience in every sip.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/breakfast/breakfast-2.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Milk in the fruite and zam <br>
+                                                        Tomato Paniyaram</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Indulge in our selection of handcrafted pastries, baked fresh every morning. From flaky croissants to decadent tarts, there is something to satisfy every craving.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                    
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/breakfast/breakfast-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>                                    
+                            </div>
+                        </div> 
+                        <div class="tab-pane" id="Lunch">
+                            <div class="static-layout static-layout">
+                                <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0">South Indian Chicken <br>
+                                                        and anjir dishes</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Our chefs use only the freshest, locally sourced ingredients to create dishes that are as beautiful as they are delicious. Join us for a culinary journey today.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                    
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/launch/launch-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0">Schezuan Pepper Spiced South<br>
+                                                        and Indian 'sundal'</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Whether you are looking for a quiet corner to work or a vibrant space to catch up with friends, Cafe360 provides the perfect atmosphere for any occasion.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/launch/launch-2.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>                                    
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="Dinner">
+                            <div class="static-layout static-layout">
+                                <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Pasta in the shape of hearts with chicken<br>
+                                                        Guilt-Free Galouti Kebab</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Discover the art of coffee making with our expert baristas. We take pride in our craft, from the precise grind to the perfect pour, ensuring excellence every time.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                  
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/dinner/dinner-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Keema Biryani with Makhmali Kofte<br>
+                                                        Ajwaini Paneer Kofta Curry </h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Join our community and experience the warmth of Cafe360. We are more than just a cafe; we are a place where people come together to share great food and moments.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                    
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/dinner/dinner-2.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>                                    
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="Dessert">
+                            <div class="static-layout static-layout">
+                                <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Butterfinger Cookie Cheesecake Bars<br>
+                                                        and Meyer Lemon Bars</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                From our signature lattes to our seasonal specials, our drink menu is designed to excite your palate. Explore new flavors and find your new favorite brew with us.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/dessert/dessert-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Chocolate Chip Cookies With Nutella<br>
+                                                        and Brown Butter And Sea Salt</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                We are committed to sustainability and supporting local producers. By choosing Cafe360, you are supporting a business that cares about the planet and our community.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/dessert/dessert-2.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>                                    
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="Shake">
+                            <div class="static-layout static-layout">
+                                <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0"> Olive Oil–Almond<br>
+                                                        and Mocha-Hazelnut</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Our menu is a celebration of seasonal flavors, with each dish carefully crafted to highlight the best of what nature has to offer throughout the year.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/shake/shake-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>
+                                 <div class="our-item">
+                                    <div class="our-item-inner">
+                                        <div  data--duration="2s" data--delay=".4s">
+                                            <h3 class="mb-0">Triple Chocolate Stripe<br>
+                                                        with Peach Melba</h3>    
+                                        </div>
+                                        <div class="item_order">
+                                            <p class="mb-0" data--duration="2s" data--delay=".4s">
+                                                Experience the perfect balance of taste and nutrition with our healthy options. We offer a variety of gluten-free and vegan choices that never compromise on flavor.</p>
+                                            <div class="our-item-button" data--duration="2s" data--delay=".4s">
+                                                   
+                                            </div>
+                                        </div>   
+                                        <div class="our-item-image" data--duration="2s" data--delay=".4s">
+                                            <img src="assets/images/our-item/shake/shake-1.png" alt="pasta ieth tomato and chiken source" >
+                                            <div class="item-price">₹20</div>
+                                        </div>
+                                    </div>
+                                 </div>                                    
+                            </div>
+                        </div>                                   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END our item section -->
+
+    <!-- start testimonials section -->
+    <section class="testimonials position-relative">
+        <h2 class="d-none">hidden</h2>
+         <div class="shape-image-three">
+            <img src="assets/images/background-shape/dottd-squre-dark.png" class="img-fluid" alt="dotts background image in testiomonial">
+        </div>
+        <div class="container">
+            <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Our Happy User</h2>
+                    </div>
+                     <p > Perfect for a romantic dinner or a casual brunch. Their seasonal menu always has something new and exciting. </p>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-12 col-md-6 col-lg-6">
+                    <div class="testimonial-image text-center" data--duration="2s" data--delay=".4s">
+                        <img src="assets/images/testiomonial/t-1.png" class="img-fluid" alt="Our Happy User" style="max-width: 400px; border-radius: 15px;">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-6">
+                    <div class="testimonial-content" data--duration="2s" data--delay=".4s">
+                        <div class="quote-image mb-3"><img src="assets/images/testiomonial/quote-left.png" class="img-fluid" alt="quote"></div>
+                        <div class="single-testi-one">
+                            <p class="font-italic" style="font-size: 1.2rem; color: #ffffff;">"The best restaurant experience I've had in years. The attention to detail in every dish is remarkable. The atmosphere at Cafe360 is truly impressive, and every visit feels like a special occasion."</p>
+                            <h3 class="mb-0" style="color: #34bf49; margin-top: 20px;">Shofia Anderson</h3>
+                            <span style="color: #cccccc;">CEO, Cafe Dine</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- End testimonials section testimonials -->
+
+    <!-- start chef section -->
+    <section class="chef-section position-relative" id="About">
+        <h2 class="d-none">hidden</h2>
+        <div class="shape-image-four">
+            <img src="assets/images/background-shape/dottd-squre-dark.png" class="img-fluid" alt="the background decorated dotted chef square image">
+        </div>
+        <div class="container position-relative">
+            <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Meet Our Great Chefs</h2>
+                    </div>
+                     <p > The best restaurant experience I've had in years. The attention to detail in every dish is remarkable. </p>
+                </div>
+            </div>
+            <div class="static-layout">
+                <div class="static-layout-inner">
+                    <div class="row mx-lg-0">
+                        <div class="col-12 col-md-4 col-lg-4 p-0">
+                            <div class="chef-image" data--duration="2s" data--delay=".4s">
+                                <img src="assets/images/chef/chef-1.png" alt="meet our top level great chef" >
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-1 col-lg-1 p-lg-0 d-lg-block d-none">
+                        </div>
+                        <div class="col-12 col-md-8 col-lg-7 p-lg-0">
+                            <div class="chef-content" data--duration="2s" data--delay=".4s">
+                                <h3 class="mb-0">Magic chef ready to cook a new dish</h3>
+                                <p >At Cafe360, we believe that every cup tells a story. Our beans are ethically sourced and roasted to perfection, ensuring a rich and aromatic experience in every sip.</p>
+                                <p >We take immense pride in our culinary heritage, blending traditional techniques with modern innovation to bring you flavors that are both familiar and exciting. Every ingredient is selected with care from local farmers, ensuring that every bite you take is fresh, sustainable, and bursting with natural goodness. Our mission is to create a dining space where memories are made over shared plates and exceptional coffee.</p>
+                                <div class="chef-name">Jemmy Deniza</div>
+                                <span>Senior Chef, Cafe 360.</span>
+                                <div class="social-share">
+                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="static-layout-inner">
+                    <div class="row mx-lg-0">
+                        <div class="col-12 col-md-4 col-lg-4 p-0">
+                            <div class="chef-image" data--duration="2s" data--delay=".4s">
+                                <img src="assets/images/chef/chef-2.png" alt="meet our best  great chef in cafe" >
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-1 col-lg-1 p-lg-0 d-lg-block d-none">
+                        </div>
+                        <div class="col-12 col-md-8 col-lg-7 p-lg-0">
+                            <div class="chef-content" data--duration="2s" data--delay=".4s">
+                                <h3 class="mb-0">Chef made a new butter dish</h3>
+                                <p >Indulge in our selection of handcrafted pastries, baked fresh every morning. From flaky croissants to decadent tarts, there is something to satisfy every craving.</p>
+                                <p >Our journey began with a simple passion for great food and even better company. Today, we continue that legacy by offering a diverse menu that caters to every palate, from our signature breakfast bowls to our evening gourmet specials. We believe that a meal is more than just food; it is an experience that engages all your senses, and we strive to make every visit to Cafe360 a highlight of your day.</p>
+                                <div class="chef-name">Shell Desuza</div>
+                                <span>Senior Chef, Cafe 360.</span>
+                                <div class="social-share">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END chef section -->
+    <!--start email-subscription-->
+    <section class="email-subscription position-relative" id="Contact">
+        <div class="container">
+             <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Want to get the latest update?</h2>
+                    </div>
+                     <p >We are dedicated to bringing you the finest dining experience with a touch of local charm.</p>
+                </div>
+            </div> 
+            <div class="row mt-5">
+                <div class="col-12 col-md-6 pr-md-5">
+                    <div class="contact-details-list" data--duration="2s" data--delay=".4s">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-text">
+                                <h4 class="mb-1">Address</h4>
+                                <p>Nucleus Mall, FUNDSROOM HQ, 804, Sadhu Vaswani Rd,</p>
+                                <p>Camp Pune, Maharashtra 411001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="far fa-clock"></i></div>
+                            <div class="contact-text">
+                                <h4 class="mb-1">Working Hours</h4>
+                                <p>Mon - Sat : 10:00 - 19:00</p>
+                            </div>
+                        </div>
+                            <div class="contact-item">
+                            <div class="contact-icon"><i class="far fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <h4 class="mb-1">Email</h4>
+                                <p>info@fundsroom.in</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-text">
+                                <h4 class="mb-1">Phone</h4>
+                                <p>+91 8446874534</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                            <div class="contact-text">
+                                <h4 class="mb-1">Website</h4>
+                                <p>https://fundsweb.in/index</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="contact-form-wrapper" data--duration="2s" data--delay=".4s">
+                        <form id="contact-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" class="form-control" id="username" name="username" placeholder="Your Name">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>E-mail</label>
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="Your Email">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone number</label>
+                                <input type="text" class="form-control" id="phone" name="phone" placeholder="Your Phone Number">
+                            </div>
+                            <div class="form-group">
+                                <label>Your message</label>
+                                <textarea class="form-control" id="message" name="message" rows="3" placeholder="Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="send-message-btn mt-4">Send message <i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--END  email-subscription-->
+
+    <!-- start recipe-package section -->
+    <section class="chef-section position-relative" id="RecipePackage">
+        <h2 class="d-none">hidden</h2>
+        <div class="shape-image-four">
+            <img src="assets/images/background-shape/dottd-squre-dark.png" class="img-fluid" alt="the background decorated recipe package square image">
+        </div>
+        <div class="container position-relative">
+            <div class="row specialities-top">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div >
+                        <h2 class="mb-0">Recipe Packages</h2>
+                    </div>
+                     <p > Explore our curated recipe packages featuring the finest dishes from our menu. Perfect for home cooking enthusiasts. </p>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="assets/images/recipes/breakfast.jpg" alt="Breakfast Delights" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Breakfast Delights</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">Bread butter with jam and milk shake, Milk in the fruit and jam Tomato Paniyaram</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹199 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="assets/images/recipes/lunch.jpg" alt="Lunch Specials" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Lunch Specials</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">South Indian Chicken and anjir dishes, Schezuan Pepper Spiced South Indian 'sundal'</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹249 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="assets/images/recipes/dinner.jpg" alt="Dinner Elegance" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Dinner Elegance</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">Pasta in the shape of hearts with chicken, Keema Biryani with Makhmali Kofte</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹299 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 250px; overflow: hidden;">
+                            <img src="assets/images/recipes/dessert.jpg" alt="Dessert Paradise" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Dessert Paradise</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">Butterfinger Cookie Cheesecake Bars, Chocolate Chip Cookies With Nutella</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹179 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="assets/images/recipes/shake.jpg" alt="Shake Selection" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Shake Selection</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">Olive Oil–Almond and Mocha-Hazelnut, Triple Chocolate Stripe with Peach Melba</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹149 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe-card" style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 0; overflow: hidden; text-align: center;">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="assets/images/recipes/bundle.jpg" alt="Chef's Bundle" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div style="padding: 25px;">
+                            <h3 style="color: #ffffff; margin-bottom: 15px;">Chef's Bundle</h3>
+                        <p style="color: #cccccc; margin-bottom: 15px;">Complete menu selection with all our specialties. Curated by our master chefs.</p>
+                        <div style="color: #34bf49; font-weight: 600; font-size: 18px; margin-bottom: 15px;">₹599 / Package</div>
+                        <a href="#" class="btn" style="background: #34bf49; color: #fff; padding: 10px 20px; border-radius: 4px; display: inline-block;">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END recipe-package section -->
+
+   
+</div>
+<!-- Page Wrapper -->
+<!--start footer-->
+<footer class="position-relative" data--duration="2s" data--delay=".4s">
+    <div class="footer-bottom">
+        <div class="container position-relative">
+            <div class="row align-items-center" style="padding-top: 50px;">
+                <div class="col-12 col-md-4 text-center text-md-left mb-4 mb-md-0">
+                    <h5 style="color: #ffffff; margin-bottom: 15px;">Address</h5>
+                    <p style="color: #cccccc; font-size: 14px; line-height: 1.6;">
+                        Nucleus Mall, 804 Sadhu Vaswani Rd,<br>
+                        FUNDSROOM HQ, Pune,<br>
+                        Maharashtra 411001, India
+            
+          
+                    </p>
+                </div>
+                <div class="col-12 col-md-4 text-center mb-4 mb-md-0">
+                    <div class="footer-icon">
+                      <a class="fb-ic" href="javascript:void(0);"><i class="fab fa-facebook-f"></i></a>
+                      <a class="ins-ic" href="javascript:void(0);"><i class="fab fa-instagram"></i></a>
+                      <a class="tw-ic" href="javascript:void(0);"><i class="fab fa-twitter"></i></a>
+                      <a class="yt-ic" href="javascript:void(0);"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 text-center text-md-right">
+                    <h5 style="color: #ffffff; margin-bottom: 15px;">Contact Us</h5>
+                    <p style="color: #cccccc; font-size: 14px; line-height: 1.6;">
+                        +91 93735 55546<br>
+                        support@fundsroom.in
+                    </p>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="footer-logo" style="padding: 20px 0;">
+                        <a href="https://fundsweb.in" target="_blank">
+                            <img src="assets/images/footer-images/footer-logo.png" alt="Fundsweb Logo" style="max-width: 200px;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <div class="footer-copylink" style="padding-top: 10px; padding-bottom: 40px;">
+                        <span style="color: #ffffff; font-size: 16px;">© Powered by <a href="https://fundsweb.in" target="_blank" style="color: #34bf49;">Fundsweb.in</a></span>
+                    </div>
+                </div>  
+            </div>
+    </div>
+    </div>
+</footer>
+            
+                            
+
+           
+</footer>
+<!--end footer-->
+
+<span class="scroll-top" data-scroll="up">
+    <i class="fas fa-long-arrow-alt-up"></i>
+</span>          
+
+<!-- Modal -->
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <i class="fas fa-window-close" style=""></i>
+            </button>
+            <div class="modal-body"> 
+                <!-- video tag  -->
+                <video  controls width="727" height="600">
+                    <source src="assets/videos/productionID-4068787.mp4" type="video/mp4">
+                </video>   
+                <!-- iframe video -->                                 
+               <!-- <iframe class="vid" id="yt" width="727" height="600" src="https://www.youtube.com/embed/7oDb-6kHXZo?autoplay=1" allowfullscreen allow="autoplay"></iframe>  -->
+            </div>
+        </div>
+      </div>
+    </div>
+<!-- Over Modal -->  
+
+<script src="assets/js/jquery-3.5.1.slim.min.js"></script>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/bx-slider/jquery.bxslider.js"></script>
+<script src="assets/js/bx-slider/jquery.easing.1.3.js"></script>
+<script src="assets/js/bx-slider/jquery.fitvids.js"></script>
+<script src="assets/js/style.js"></script>
+<script src="assets/js/ajax-jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+(function () {
+console.log("Binding contact form…");
+const host = new URL(location.href).hostname;
+sessionStorage.setItem("baseDomain", host);
+function submitContactForm(e) {
+e.preventDefault();
+console.log("submitContactForm fired");
+const data = {
+domain: sessionStorage.getItem("baseDomain") || "",
+//domain: "fundsmintindia.com",
+Name: $("#username").val().trim(),
+email: $("#email").val().trim(),
+phone: $("#phone").val().trim(),
+message: $("#message").val().trim()
+};
+console.log("Posting data:", data);
+console.log("Contact script loaded, jQuery version:", $.fn.jquery);
+Swal.fire({
+title: 'Sending...',
+text: 'Please wait while we send your message.',
+allowOutsideClick: false,
+didOpen: () => {
+Swal.showLoading();
+}
+});
+$.ajax({
+url: "https://api.fundsweb.in/api/v1/contactus/add",
+method: "POST",
+contentType: "application/json",
+data: JSON.stringify(data),
+success() {
+Swal.fire({
+icon: 'success',
+title: 'Message Sent!',
+text: 'Your message has been sent successfully.',
+confirmButtonColor: '#3085d6'
+});
+$("#contact-form")[0].reset();
+},
+error: function (xhr, status, err) {
+console.error("Error submitting form:", err);
+Swal.fire({
+icon: 'error',
+title: 'Oops...',
+text: 'There was an error sending your message. Please try again later.',
+confirmButtonColor: '#d33'
+});
+}
+});
+}
+$(function () {
+$("#contact-form").on("submit", submitContactForm);
+});
+})();
+</script>
+</body>
+
+</html>
